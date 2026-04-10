@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Google-style Light Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 15% 15%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* Custom Scrollbar - Light */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Google Blue Accent */
+.google-blue {
+  color: #4285f4;
+}
+
+.google-red {
+  color: #ea4335;
+}
+
+.google-yellow {
+  color: #fbbc05;
+}
+
+.google-green {
+  color: #34a853;
+}
+
+/* Primary Blue */
+.text-primary-blue {
+  color: #1a73e8;
+}
+
+.bg-primary-blue {
+  background-color: #1a73e8;
+}
+
+/* Gradient Text - Google Style */
+.gradient-text {
+  background: linear-gradient(90deg, #4285f4, #34a853, #fbbc05, #ea4335);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Section Styles */
+.section-padding {
+  @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+}
+
+/* Button Primary */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white transition-all;
+  background-color: #1a73e8;
+}
+
+.btn-primary:hover {
+  background-color: #1557b0;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+}
+
+/* Button Secondary */
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all border;
+  background-color: white;
+  border-color: #dadce0;
+  color: #3c4043;
+}
+
+.btn-secondary:hover {
+  background-color: #f8f9fa;
+  border-color: #dadce0;
+}
+
+/* Navigation */
+.nav-blur {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e8eaed;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.badge-green {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  background-color: #e6f4ea;
+  color: #34a853;
+}
+
+/* Skill Bar */
+.skill-bar-bg {
+  @apply h-2 bg-slate-200 rounded-full overflow-hidden;
+}
+
+.skill-bar-fill {
+  @apply h-full rounded-full;
+  background: linear-gradient(90deg, #4285f4, #34a853);
+}
+
+/* Timeline */
+.timeline-line {
+  @apply w-px bg-slate-300;
+}
+
+.timeline-dot {
+  @apply w-3 h-3 rounded-full bg-white border-2;
+  border-color: #1a73e8;
+}
+
+/* Tag/Pill */
+.tag {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium;
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg border bg-white transition-all;
+  border-color: #dadce0;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+/* Section Divider */
+.section-divider {
+  @apply h-px w-full;
+  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+/* Subtle Background Pattern */
+.bg-pattern {
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon Container */
+.icon-box {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  background: linear-gradient(135deg, #e8f0fe, #fce8e6);
+}
+
+.icon-box-blue {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.icon-box-green {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  background-color: #e6f4ea;
+  color: #34a853;
+}
+
+.icon-box-red {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  background-color: #fce8e6;
+  color: #ea4335;
+}
+
+.icon-box-yellow {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  background-color: #fef3e8;
+  color: #fbbc05;
+}
+
+/* Stats Card */
+.stat-card {
+  @apply p-6 rounded-xl bg-white border border-slate-200 text-center;
+}
+
+.stat-value {
+  @apply text-3xl font-bold;
+  background: linear-gradient(90deg, #4285f4, #34a853);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Link Styles */
+.link-blue {
+  @apply text-blue-600 hover:text-blue-700 transition-colors;
+}
+
+/* Status Badge */
+.status-online {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium;
+  background-color: #e6f4ea;
+  color: #34a853;
+}
+
+.status-online::before {
+  content: '';
+  @apply w-2 h-2 rounded-full bg-green-500;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Container */
+.container-max {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
