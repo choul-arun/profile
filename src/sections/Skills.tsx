@@ -1,255 +1,115 @@
-import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Cloud,
-  Code2,
-  Zap,
-  Layers,
-  Settings,
-  Mail,
-  FileCode,
-  GitBranch,
-  Layout,
-  Server,
-  Shield,
-} from 'lucide-react';
+import { Cloud, Code2, Database, GitBranch, Layout, Mail, Server, Settings2 } from 'lucide-react';
 
-const skillCategories = [
+const marqueeSkills = [
+  'Salesforce', 'Apex', 'LWC', 'React.js', 'TypeScript', 'SOQL', 'Flows', 'REST APIs', 'MCAE / Pardot', 'AEM', 'Redux', 'SLDS',
+];
+
+const categories = [
   {
-    title: 'Salesforce Development',
+    title: 'Salesforce Engineering',
+    eyebrow: '5+ years',
+    description: 'Full-stack platform delivery from secure data architecture to polished Lightning experiences.',
     icon: Cloud,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
-    skills: [
-      { name: 'Apex & Triggers', level: 95 },
-      { name: 'Lightning Web Components', level: 92 },
-      { name: 'SOQL/SOSL', level: 90 },
-      { name: 'Flows & Process Builder', level: 88 },
-      { name: 'Batch & Scheduled Apex', level: 85 },
-    ],
+    skills: ['Apex & Triggers', 'Lightning Web Components', 'Aura Components', 'SOQL / SOSL', 'Flows & Approvals', 'Batch & Scheduled Apex', 'Governor Limits', 'SLDS'],
   },
   {
-    title: 'Frontend Development',
+    title: 'Frontend Engineering',
+    eyebrow: '4+ years',
+    description: 'Responsive, component-driven interfaces built for performance, reuse, and clarity.',
     icon: Code2,
-    color: 'text-green-600',
-    bgColor: 'bg-green-50',
-    skills: [
-      { name: 'React.js', level: 90 },
-      { name: 'TypeScript', level: 85 },
-      { name: 'JavaScript (ES6+)', level: 92 },
-      { name: 'HTML5 & CSS3', level: 95 },
-      { name: 'Redux & State Management', level: 80 },
-    ],
+    skills: ['React.js', 'TypeScript', 'JavaScript ES6+', 'HTML5 & CSS3', 'Redux', 'Bootstrap', 'Responsive UI', 'NPM & Webpack'],
   },
   {
-    title: 'Salesforce Administration',
-    icon: Settings,
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50',
-    skills: [
-      { name: 'User Management', level: 90 },
-      { name: 'Security Model & OWD', level: 88 },
-      { name: 'Reports & Dashboards', level: 85 },
-      { name: 'Data Loader', level: 92 },
-      { name: 'Change Sets & Deployment', level: 87 },
-    ],
+    title: 'Platform & Integration',
+    eyebrow: 'Enterprise systems',
+    description: 'Reliable integrations, content platforms, and automation across complex ecosystems.',
+    icon: Server,
+    skills: ['REST APIs', 'JSON & AJAX', 'AEM', 'OpenCMS', 'MCAE / Pardot', 'Email Automation', 'SAMI / D2', 'Data Loader'],
   },
   {
-    title: 'Marketing Cloud',
-    icon: Mail,
-    color: 'text-orange-600',
-    bgColor: 'bg-orange-50',
-    skills: [
-      { name: 'MCAE (Pardot)', level: 82 },
-      { name: 'Email Marketing Automation', level: 85 },
-      { name: 'Lead Scoring', level: 80 },
-      { name: 'Engagement Programs', level: 78 },
-    ],
+    title: 'Delivery & Operations',
+    eyebrow: 'Quality at scale',
+    description: 'Disciplined delivery practices that keep teams aligned and production systems dependable.',
+    icon: Settings2,
+    skills: ['Git', 'JIRA', 'Agile / Scrum', 'Confluence', 'Security Model', 'Reports & Dashboards', 'Deployments', 'Sandbox Management'],
   },
 ];
 
-const additionalSkills = [
-  { name: 'Adobe Experience Manager', icon: Layout, color: 'text-red-500' },
-  { name: 'OpenCMS', icon: FileCode, color: 'text-blue-500' },
-  { name: 'Git & Version Control', icon: GitBranch, color: 'text-orange-500' },
-  { name: 'REST APIs', icon: Server, color: 'text-green-500' },
-  { name: 'JIRA & Agile', icon: Layers, color: 'text-blue-500' },
-  { name: 'Governor Limits', icon: Shield, color: 'text-purple-500' },
-  { name: 'SLDS', icon: Zap, color: 'text-yellow-500' },
-  { name: 'Bootstrap', icon: Layout, color: 'text-indigo-500' },
-];
-
-function SkillBar({ name, level, delay }: { name: string; level: number; delay: number }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const barRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setIsVisible(true), delay * 50);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (barRef.current) observer.observe(barRef.current);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  return (
-    <div ref={barRef} className="mb-3">
-      <div className="flex justify-between items-center mb-1.5">
-        <span className="text-sm font-medium text-slate-700">{name}</span>
-        <span className="text-sm text-blue-600 font-medium">{level}%</span>
-      </div>
-      <div className="skill-bar-bg">
-        <motion.div
-          className="skill-bar-fill"
-          initial={{ width: 0 }}
-          animate={{ width: isVisible ? `${level}%` : 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-        />
-      </div>
-    </div>
-  );
-}
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
+const toolIcons = [Database, GitBranch, Layout, Mail];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-padding bg-white">
+    <section id="expertise" className="section-padding expertise-section">
       <div className="container-max">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 rounded-full badge mb-4"
-          >
-            My Expertise
-          </motion.span>
-          <motion.h2 
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+        <div className="section-header split-header">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
           >
-            Skills & <span className="gradient-text">Technologies</span>
-          </motion.h2>
-          <motion.p 
-            className="text-lg text-slate-500 max-w-2xl mx-auto"
+            <span className="section-kicker">02 / Expertise</span>
+            <h2 className="section-heading">Deep platform knowledge.<br /><span>Modern product thinking.</span></h2>
+          </motion.div>
+          <motion.p
+            className="section-copy"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.12 }}
           >
-            A comprehensive toolkit built over 8+ years of professional experience
+            A focused toolkit for building secure Salesforce platforms, high-performing web applications, and the integrations that connect them.
           </motion.p>
         </div>
+      </div>
 
-        {/* Skills Grid */}
-        <motion.div 
-          className="grid md:grid-cols-2 gap-6 mb-10"
-          variants={containerVariants}
+      <div className="skills-marquee" aria-label="Technology stack">
+        <div className="marquee-track">
+          {[...marqueeSkills, ...marqueeSkills].map((skill, index) => (
+            <span key={`${skill}-${index}`} aria-hidden={index >= marqueeSkills.length}>
+              <i /> {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="container-max">
+        <motion.div
+          className="expertise-grid"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.12 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}
         >
-          {skillCategories.map((category, catIndex) => (
-            <motion.div
-              key={category.title}
-              className="card p-6"
-              variants={itemVariants}
-            >
-              <div className="flex items-center gap-3 mb-5">
-                <div className={`w-10 h-10 rounded-lg ${category.bgColor} flex items-center justify-center`}>
-                  <category.icon className={`w-5 h-5 ${category.color}`} />
-                </div>
-                <h3 className="font-semibold text-slate-900">{category.title}</h3>
-              </div>
-              <div>
-                {category.skills.map((skill, skillIndex) => (
-                  <SkillBar
-                    key={skill.name}
-                    name={skill.name}
-                    level={skill.level}
-                    delay={catIndex * 5 + skillIndex}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Additional Skills */}
-        <motion.div
-          className="card p-6 mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <h3 className="font-semibold text-slate-900 mb-5 text-center">Additional Skills & Tools</h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            {additionalSkills.map((skill) => (
-              <div
-                key={skill.name}
-                className="flex items-center gap-2 px-3 py-2 bg-slate-50 rounded-lg border border-slate-200 hover:border-blue-300 transition-colors"
+          {categories.map((category, index) => {
+            const Icon = category.icon;
+            const ToolIcon = toolIcons[index];
+            return (
+              <motion.article
+                className="expertise-card"
+                key={category.title}
+                variants={{
+                  hidden: { opacity: 0, y: 25 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.55 } },
+                }}
               >
-                <skill.icon className={`w-4 h-4 ${skill.color}`} />
-                <span className="text-sm font-medium text-slate-700">{skill.name}</span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Certifications */}
-        <motion.div
-          className="grid sm:grid-cols-3 gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          {[
-            { name: 'Salesforce Administrator', date: 'Dec 2024', icon: Cloud, color: 'bg-blue-50 text-blue-600' },
-            { name: 'Adobe Experience Manager', date: 'Feb 2023', icon: Layout, color: 'bg-red-50 text-red-600' },
-            { name: 'React JS Certification', date: 'Feb 2023', icon: Code2, color: 'bg-green-50 text-green-600' },
-          ].map((cert) => (
-            <div key={cert.name} className="card p-5 flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-lg ${cert.color} flex items-center justify-center`}>
-                <cert.icon className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-medium text-slate-900 text-sm">{cert.name}</h4>
-                <p className="text-xs text-slate-500">{cert.date}</p>
-                <span className="inline-flex items-center gap-1 mt-1 text-xs text-green-600">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                  Verified
-                </span>
-              </div>
-            </div>
-          ))}
+                <div className="expertise-card-head">
+                  <span className="expertise-icon"><Icon size={22} /></span>
+                  <span className="expertise-number">0{index + 1}</span>
+                </div>
+                <p className="card-eyebrow">{category.eyebrow}</p>
+                <h3>{category.title}</h3>
+                <p className="expertise-description">{category.description}</p>
+                <div className="skill-cloud">
+                  {category.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+                <div className="expertise-card-footer">
+                  <ToolIcon size={16} />
+                  <span>{category.skills.length} core capabilities</span>
+                </div>
+              </motion.article>
+            );
+          })}
         </motion.div>
       </div>
     </section>

@@ -1,281 +1,124 @@
 import { motion } from 'framer-motion';
-import {
-  GraduationCap,
-  Calendar,
-  Award,
-  BookOpen,
-  Star,
-  TrendingUp,
-  Code2,
-  Cloud,
-  Layout,
-} from 'lucide-react';
+import { Award, BookOpen, CalendarDays, Cloud, Code2, GraduationCap, LayoutTemplate } from 'lucide-react';
 
 const education = [
   {
-    degree: 'Master of Technology (M.Tech)',
+    degree: 'Master of Technology',
+    shortDegree: 'M.Tech',
     field: 'Computer Science & Engineering',
-    institution: 'KCEA College of Engineering',
-    university: 'JNTUH',
-    location: 'Hyderabad, India',
-    period: '2013 – 2016',
+    period: '2013 — 2016',
     grade: '80%',
     icon: GraduationCap,
-    color: 'bg-blue-50 text-blue-600',
-    highlights: [
-      'Specialized in Software Engineering',
-      'Research in Database Optimization',
-      'Top 10% of graduating class',
-    ],
   },
   {
-    degree: 'Bachelor of Technology (B.Tech)',
+    degree: 'Bachelor of Technology',
+    shortDegree: 'B.Tech',
     field: 'Information Technology',
-    institution: 'KCEA College of Engineering',
-    university: 'JNTUH',
-    location: 'Hyderabad, India',
-    period: '2009 – 2013',
+    period: '2009 — 2013',
     grade: '77%',
     icon: BookOpen,
-    color: 'bg-green-50 text-green-600',
-    highlights: [
-      'Foundation in Programming & Algorithms',
-      'Web Development Projects',
-      'Database Management Systems',
-    ],
   },
 ];
 
 const certifications = [
-  {
-    name: 'Salesforce Administrator',
-    issuer: 'Salesforce',
-    date: 'December 2024',
-    icon: Cloud,
-    color: 'bg-blue-50 text-blue-600',
-  },
-  {
-    name: 'Adobe Experience Manager',
-    issuer: 'Adobe',
-    date: 'February 2023',
-    icon: Layout,
-    color: 'bg-red-50 text-red-600',
-  },
-  {
-    name: 'React JS Certification',
-    issuer: 'Meta/Frontend Masters',
-    date: 'February 2023',
-    icon: Code2,
-    color: 'bg-green-50 text-green-600',
-  },
+  { name: 'Salesforce Administrator', date: 'December 2024', icon: Cloud },
+  { name: 'Adobe Experience Manager', date: 'February 2023', icon: LayoutTemplate },
+  { name: 'React JS', date: 'February 2023', icon: Code2 },
 ];
-
-const achievements = [
-  {
-    title: 'On-Time Delivery',
-    value: '98%',
-    description: 'Delivered 15+ major releases for Infineon',
-    icon: TrendingUp,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
-  },
-  {
-    title: 'Resolution Improvement',
-    value: '45%',
-    description: 'Reduced case resolution time through automation',
-    icon: Star,
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50',
-  },
-  {
-    title: 'Performance Boost',
-    value: '40%',
-    description: 'Improved page load for 2M+ monthly visitors',
-    icon: TrendingUp,
-    color: 'text-green-600',
-    bgColor: 'bg-green-50',
-  },
-  {
-    title: 'Data Accuracy',
-    value: '95%',
-    description: 'Achieved through validation frameworks',
-    icon: Award,
-    color: 'text-orange-600',
-    bgColor: 'bg-orange-50',
-  },
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
 
 export default function Education() {
   return (
-    <section id="education" className="section-padding bg-slate-50">
+    <section id="education" className="section-padding education-section">
       <div className="container-max">
-        {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="section-header centered-header">
           <motion.span
-            initial={{ opacity: 0, y: 10 }}
+            className="section-kicker"
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 rounded-full badge mb-4"
           >
-            Education & Credentials
+            05 / Education & credentials
           </motion.span>
-          <motion.h2 
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+          <motion.h2
+            className="section-heading"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.08 }}
           >
-            Academic Background & <span className="gradient-text">Certifications</span>
+            Strong foundations.<br /><span>Continuous growth.</span>
           </motion.h2>
-          <motion.p 
-            className="text-lg text-slate-500 max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            A strong educational foundation complemented by industry-recognized certifications
-          </motion.p>
         </div>
 
-        {/* Education Cards */}
-        <motion.div 
-          className="grid md:grid-cols-2 gap-6 mb-10"
-          variants={containerVariants}
+        <motion.div
+          className="education-grid"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
         >
-          {education.map((edu) => (
-            <motion.div
-              key={edu.degree}
-              className="card p-6"
-              variants={itemVariants}
+          {education.map(({ degree, shortDegree, field, period, grade, icon: Icon }) => (
+            <motion.article
+              className="degree-card"
+              key={degree}
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.55 } },
+              }}
             >
-              <div className="flex items-start gap-4">
-                <div className={`w-14 h-14 rounded-xl ${edu.color} flex items-center justify-center flex-shrink-0`}>
-                  <edu.icon className="w-7 h-7" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-slate-900 mb-1">{edu.degree}</h3>
-                  <p className="text-blue-600 font-medium mb-2">{edu.field}</p>
-                  <div className="space-y-1 text-sm text-slate-500 mb-3">
-                    <p className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                      {edu.institution}
-                    </p>
-                    <p className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" />
-                      {edu.period}
-                    </p>
-                  </div>
-                  
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-medium mb-3">
-                    <Award className="w-4 h-4" />
-                    {edu.grade}
-                  </div>
-
-                  <div className="space-y-1">
-                    {edu.highlights.map((highlight, hIndex) => (
-                      <div
-                        key={hIndex}
-                        className="flex items-start gap-2 text-sm text-slate-600"
-                      >
-                        <Star className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
-                        {highlight}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="degree-top">
+                <span className="degree-icon"><Icon size={24} /></span>
+                <span className="degree-grade"><Award size={14} /> {grade}</span>
               </div>
-            </motion.div>
+              <p className="card-eyebrow">{shortDegree}</p>
+              <h3>{degree}</h3>
+              <h4>{field}</h4>
+              <div className="degree-institution">
+                <strong>KCEA (Keshav Memorial College of Engineering)</strong>
+                <span>Hyderabad · Affiliated to JNTUH</span>
+              </div>
+              <p className="degree-period"><CalendarDays size={15} /> {period}</p>
+            </motion.article>
           ))}
         </motion.div>
 
-        {/* Certifications */}
-        <div className="mb-10">
-          <motion.h3 
-            className="text-xl font-bold text-slate-900 text-center mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+        <div className="credentials-layout">
+          <motion.div
+            className="certifications-panel"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            Professional Certifications
-          </motion.h3>
-          <motion.div 
-            className="grid sm:grid-cols-3 gap-4"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
+            <div className="panel-heading">
+              <span>Professional credentials</span>
+              <small>Focused learning across the core stack</small>
+            </div>
+            <div className="certification-list">
+              {certifications.map(({ name, date, icon: Icon }, index) => (
+                <div key={name}>
+                  <span className="cert-icon"><Icon size={19} /></span>
+                  <span className="cert-number">0{index + 1}</span>
+                  <p><strong>{name}</strong><small>{date}</small></p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="achievement-panel"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
           >
-            {certifications.map((cert) => (
-              <motion.div
-                key={cert.name}
-                className="card p-5 text-center"
-                variants={itemVariants}
-              >
-                <div className={`w-14 h-14 rounded-xl ${cert.color} flex items-center justify-center mx-auto mb-4`}>
-                  <cert.icon className="w-7 h-7" />
-                </div>
-                <h4 className="font-semibold text-slate-900 mb-1">{cert.name}</h4>
-                <p className="text-sm text-slate-500 mb-2">{cert.issuer}</p>
-                <div className="flex items-center justify-center gap-1 text-xs text-slate-400 mb-3">
-                  <Calendar className="w-3 h-3" />
-                  {cert.date}
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs text-green-600">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                  Verified
-                </span>
-              </motion.div>
-            ))}
+            <span className="achievement-label"><Award size={16} /> Delivery highlight</span>
+            <div>
+              <strong>15+</strong>
+              <span>major releases</span>
+            </div>
+            <p>Delivered for Infineon with a <strong>98% on-time completion rate.</strong></p>
           </motion.div>
         </div>
-
-        {/* Key Achievements */}
-        <motion.div
-          className="card p-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <h3 className="text-xl font-bold text-slate-900 text-center mb-6">Key Achievements</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {achievements.map((achievement) => (
-              <div
-                key={achievement.title}
-                className="text-center p-4 rounded-xl bg-slate-50 hover:bg-white hover:shadow-sm transition-all"
-              >
-                <div className={`w-10 h-10 rounded-lg ${achievement.bgColor} flex items-center justify-center mx-auto mb-3`}>
-                  <achievement.icon className={`w-5 h-5 ${achievement.color}`} />
-                </div>
-                <div className={`text-2xl font-bold ${achievement.color} mb-1`}>{achievement.value}</div>
-                <div className="font-medium text-slate-900 text-sm mb-1">{achievement.title}</div>
-                <div className="text-xs text-slate-500">{achievement.description}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

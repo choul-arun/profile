@@ -1,181 +1,117 @@
 import { motion } from 'framer-motion';
-import { 
-  Target, 
-  Rocket, 
-  Users, 
-  Award,
-  TrendingUp,
-  Code2,
-  Cloud,
-  Database,
-} from 'lucide-react';
+import { ArrowUpRight, Gauge, Layers3, ShieldCheck, Users } from 'lucide-react';
 
-const highlights = [
+const outcomes = [
   {
-    icon: Target,
-    title: 'Problem Solver',
-    description: 'Transforming complex business requirements into elegant technical solutions',
-    color: 'icon-box-blue',
+    value: '45%',
+    label: 'Faster case resolution',
+    detail: 'IntelliSmart service automation',
+    icon: Gauge,
   },
   {
-    icon: Rocket,
-    title: 'Performance Driven',
-    description: 'Optimized systems processing 150K+ records with 99.9% uptime',
-    color: 'icon-box-red',
+    value: '40%',
+    label: 'Page-load improvement',
+    detail: 'Infineon global web platform',
+    icon: Layers3,
   },
   {
+    value: '95%',
+    label: 'Data accuracy achieved',
+    detail: 'Salesforce validation framework',
+    icon: ShieldCheck,
+  },
+  {
+    value: '28%',
+    label: 'CSAT improvement',
+    detail: 'Smarter support operations',
     icon: Users,
-    title: 'Team Leader',
-    description: 'Led cross-functional teams delivering projects with 98% on-time rate',
-    color: 'icon-box-green',
-  },
-  {
-    icon: Award,
-    title: 'Quality Focused',
-    description: 'Achieved 95% data accuracy through comprehensive validation frameworks',
-    color: 'icon-box-yellow',
   },
 ];
 
-const techStack = [
-  { icon: Cloud, name: 'Salesforce', level: 'Expert' },
-  { icon: Code2, name: 'React.js', level: 'Advanced' },
-  { icon: Database, name: 'Apex', level: 'Expert' },
-  { icon: TrendingUp, name: 'LWC', level: 'Expert' },
+const strengths = [
+  ['Platform architecture', 'Data models, automation, security, integrations, and governor-limit-aware Apex.'],
+  ['Experience engineering', 'Responsive React and LWC interfaces designed for clarity, speed, and adoption.'],
+  ['Business translation', 'Stakeholder needs converted into scalable systems and measurable outcomes.'],
 ];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
 
 export default function About() {
   return (
-    <section id="about" className="section-padding bg-slate-50">
+    <section id="impact" className="section-padding section-surface">
       <div className="container-max">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 rounded-full badge mb-4"
-          >
-            About Me
-          </motion.span>
-          <motion.h2 
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4"
+        <div className="impact-intro">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            viewport={{ once: true, amount: 0.3 }}
           >
-            Passionate About Creating{' '}
-            <span className="gradient-text">Impactful Solutions</span>
-          </motion.h2>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
-          {/* Left Column - About Text */}
-          <motion.div 
-            className="space-y-5"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <motion.p className="text-lg text-slate-600 leading-relaxed" variants={itemVariants}>
-              Results-driven <span className="font-semibold text-slate-900">Senior Software Engineer</span> with 8 years of progressive experience delivering high-impact CRM and web solutions. I bring dual expertise in full-stack Salesforce development and React.js frontend engineering.
-            </motion.p>
-            
-            <motion.p className="text-lg text-slate-600 leading-relaxed" variants={itemVariants}>
-              My journey has been marked by architecting scalable Salesforce solutions, implementing Pardot (MCAE) automation, and building responsive React applications that drive measurable business growth.
-            </motion.p>
-
-            <motion.p className="text-lg text-slate-600 leading-relaxed" variants={itemVariants}>
-              From reducing case resolution time by <span className="font-semibold text-blue-600">45%</span> to improving page load performance by <span className="font-semibold text-green-600">40%</span> for platforms serving 2M+ monthly visitors.
-            </motion.p>
-
-            {/* Tech Stack */}
-            <motion.div className="pt-4" variants={itemVariants}>
-              <h3 className="text-sm uppercase tracking-wider text-slate-400 mb-4">Core Technologies</h3>
-              <div className="flex flex-wrap gap-3">
-                {techStack.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="flex items-center gap-3 px-4 py-3 bg-white rounded-lg border border-slate-200 hover:border-blue-300 transition-colors"
-                  >
-                    <div className="icon-box-blue">
-                      <tech.icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-slate-900">{tech.name}</div>
-                      <div className="text-xs text-slate-500">{tech.level}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            <span className="section-kicker">01 / Impact</span>
+            <h2 className="section-heading">Engineering outcomes,<br /><span>not just features.</span></h2>
           </motion.div>
-
-          {/* Right Column - Highlights Grid */}
-          <motion.div 
-            className="grid sm:grid-cols-2 gap-4"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+          <motion.div
+            className="impact-copy"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.12 }}
           >
-            {highlights.map((highlight) => (
-              <motion.div
-                key={highlight.title}
-                className="card p-5"
-                variants={itemVariants}
-              >
-                <div className={`${highlight.color} mb-4`}>
-                  <highlight.icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-semibold text-slate-900 mb-2">{highlight.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  {highlight.description}
-                </p>
-              </motion.div>
-            ))}
+            <p>
+              Over eight years, I have built at the intersection of enterprise CRM and modern frontend engineering—architecting reliable Salesforce solutions while creating React experiences used at global scale.
+            </p>
+            <a href="#experience">Follow the career journey <ArrowUpRight size={16} /></a>
           </motion.div>
         </div>
 
-        {/* Stats Bar */}
         <motion.div
-          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          className="outcomes-grid"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.08 } },
+          }}
         >
-          {[
-            { value: '98%', label: 'On-time Delivery', color: 'text-blue-600' },
-            { value: '45%', label: 'Resolution Time Reduced', color: 'text-green-600' },
-            { value: '40%', label: 'Performance Improved', color: 'text-purple-600' },
-            { value: '95%', label: 'Data Accuracy', color: 'text-orange-600' },
-          ].map((stat) => (
-            <div key={stat.label} className="stat-card">
-              <div className={`text-2xl font-bold ${stat.color} mb-1`}>{stat.value}</div>
-              <div className="text-sm text-slate-500">{stat.label}</div>
-            </div>
+          {outcomes.map(({ value, label, detail, icon: Icon }, index) => (
+            <motion.article
+              className="outcome-card"
+              key={label}
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              }}
+            >
+              <div className="outcome-topline">
+                <span>0{index + 1}</span>
+                <Icon size={20} />
+              </div>
+              <strong>{value}</strong>
+              <h3>{label}</h3>
+              <p>{detail}</p>
+            </motion.article>
           ))}
         </motion.div>
+
+        <div className="strengths-panel">
+          <div className="strengths-label">
+            <span>How I create value</span>
+            <p>From architecture to adoption</p>
+          </div>
+          <div className="strengths-list">
+            {strengths.map(([title, description], index) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+              >
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,202 +1,168 @@
 import { motion } from 'framer-motion';
-import { 
-  ChevronDown, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  Phone,
-  ExternalLink,
+import {
+  ArrowDown,
+  Cloud,
   Code2,
-  ArrowRight
+  Database,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Workflow,
 } from 'lucide-react';
 
+const socialLinks = [
+  { icon: Github, label: 'GitHub', href: 'https://github.com/choul-arun' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/choularunkumar' },
+  { icon: Mail, label: 'Email', href: 'mailto:choularun@gmail.com' },
+];
+
+const heroStats = [
+  { value: '8', suffix: ' years', label: 'Engineering experience' },
+  { value: '150K+', suffix: '', label: 'Records processed monthly' },
+  { value: '2M+', suffix: '', label: 'Monthly platform visitors' },
+  { value: '99.9%', suffix: '', label: 'System uptime delivered' },
+];
+
 export default function Hero() {
-  const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center bg-white"
-    >
-      {/* Subtle Background Pattern */}
-      <div className="absolute inset-0 bg-pattern opacity-50" />
-      
-      {/* Gradient Orbs - Subtle */}
-      <div className="absolute top-20 right-20 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-60" />
-      <div className="absolute bottom-20 left-20 w-72 h-72 bg-green-100 rounded-full blur-3xl opacity-60" />
+    <section id="home" className="hero-section">
+      <div className="hero-grid-bg" aria-hidden="true" />
+      <div className="ambient-glow glow-one" aria-hidden="true" />
+      <div className="ambient-glow glow-two" aria-hidden="true" />
 
-      {/* Content */}
-      <div className="relative z-10 container-max py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Text Content */}
-          <div className="text-center lg:text-left">
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full badge mb-6"
-            >
-              <Code2 className="w-4 h-4" />
-              <span className="font-medium">Senior Software Engineer</span>
-            </motion.div>
+      <div className="container-max hero-content">
+        <div className="hero-layout">
+          <motion.div
+            className="hero-copy"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="eyebrow">
+              <span className="status-pulse" aria-hidden="true" />
+              Senior Software Engineer
+              <span className="eyebrow-divider" />
+              <MapPin size={14} /> Hyderabad, India
+            </div>
 
-            {/* Title */}
-            <motion.h1 
-              className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4 text-slate-900"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              Hi, I'm{' '}
-              <span className="gradient-text">Arun Kumar</span>
-            </motion.h1>
+            <p className="hero-name">CHOUL ARUN KUMAR</p>
+            <h1>
+              Building enterprise systems that <span>move business forward.</span>
+            </h1>
+            <p className="hero-summary">
+              I unite <strong>Salesforce platform depth</strong> with <strong>modern React engineering</strong> to turn complex workflows into fast, scalable products with measurable impact.
+            </p>
 
-            {/* Subtitle */}
-            <motion.p 
-              className="text-xl sm:text-2xl text-slate-600 mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Salesforce & React Developer
-            </motion.p>
-
-            {/* Description */}
-            <motion.p 
-              className="text-lg text-slate-500 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              8+ years of experience crafting high-impact CRM solutions and modern web applications. 
-              Specializing in Lightning Web Components, Apex, and React.js.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div 
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <motion.a
-                href="#contact"
-                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-                  e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-primary"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+            <div className="hero-actions">
+              <a className="button-primary" href="#work">
+                Explore my work <ArrowDown size={17} />
+              </a>
+              <a
+                className="button-secondary"
+                href={`${import.meta.env.BASE_URL}Choul-Arun-Kumar-Resume.pdf`}
+                download
               >
-                Let's Talk
-                <ArrowRight className="w-4 h-4" />
-              </motion.a>
-              <motion.a
-                href="#projects"
-                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-                  e.preventDefault();
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-secondary"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                View Projects
-                <ExternalLink className="w-4 h-4" />
-              </motion.a>
-            </motion.div>
+                <Download size={17} /> Download résumé
+              </a>
+            </div>
 
-            {/* Social Links */}
-            <motion.div 
-              className="flex items-center justify-center lg:justify-start gap-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              {[
-                { icon: Github, href: 'https://github.com/choul-arun', label: 'GitHub' },
-                { icon: Linkedin, href: 'https://linkedin.com/in/choularunkumar', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:choularun@gmail.com', label: 'Email' },
-                { icon: Phone, href: 'tel:+919032826255', label: 'Phone' },
-              ].map((social, index) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 + index * 0.1 }}
-                  whileHover={{ y: -2 }}
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </motion.a>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Right Column - Stats */}
-          <div className="hidden lg:block">
-            <div className="relative">
-              {/* Stats Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { value: '8+', label: 'Years Experience' },
-                  { value: '50+', label: 'Projects Delivered' },
-                  { value: '15+', label: 'Major Releases' },
-                  { value: '2M+', label: 'Monthly Users' },
-                ].map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    className="stat-card hover-lift"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + index * 0.1 }}
+            <div className="hero-footer-row">
+              <div className="social-row" aria-label="Social links">
+                {socialLinks.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
                   >
-                    <div className="stat-value mb-1">{stat.value}</div>
-                    <div className="text-sm text-slate-500">{stat.label}</div>
-                  </motion.div>
+                    <Icon size={18} />
+                  </a>
                 ))}
               </div>
+              <span className="hero-specialties">Salesforce · LWC · Apex · React · TypeScript</span>
+            </div>
+          </motion.div>
 
-              {/* Status Badge */}
+          <motion.div
+            className="hero-visual-wrap"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Salesforce and React enterprise architecture illustration"
+            role="img"
+          >
+            <div className="architecture-visual">
+              <div className="architecture-grid" aria-hidden="true" />
+              <div className="orbit orbit-outer" aria-hidden="true">
+                <span className="orbit-node node-cloud"><Cloud size={20} /></span>
+                <span className="orbit-node node-code"><Code2 size={20} /></span>
+              </div>
+              <div className="orbit orbit-inner" aria-hidden="true">
+                <span className="orbit-node node-data"><Database size={18} /></span>
+                <span className="orbit-node node-flow"><Workflow size={18} /></span>
+              </div>
+
               <motion.div
-                className="absolute -top-4 -right-4"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.9 }}
+                className="architecture-core"
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <span className="status-online">
-                  Available for Work
-                </span>
+                <span className="core-label"><span /> Architecture core</span>
+                <h2>Salesforce <em>×</em> React</h2>
+                <p>Scalable platforms. Human-first interfaces.</p>
+                <div className="signal-bars" aria-hidden="true">
+                  {[42, 68, 54, 88, 72, 100, 82].map((height, index) => (
+                    <span key={index} style={{ height: `${height}%` }} />
+                  ))}
+                </div>
+                <div className="core-status">
+                  <span>Systems online</span>
+                  <strong>99.9%</strong>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="floating-metric metric-one"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <Database size={16} />
+                <span><strong>10K+</strong> records / day</span>
+              </motion.div>
+              <motion.div
+                className="floating-metric metric-two"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <Workflow size={16} />
+                <span><strong>&lt;2 sec</strong> response time</span>
               </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
+
+        <motion.div
+          className="hero-stats"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65, duration: 0.6 }}
+        >
+          {heroStats.map((stat) => (
+            <div className="hero-stat" key={stat.label}>
+              <strong>{stat.value}<span>{stat.suffix}</span></strong>
+              <p>{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.button
-        onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 hover:text-blue-600 transition-colors"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-      >
-        <span className="text-xs uppercase tracking-wider">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <ChevronDown className="w-5 h-5" />
-        </motion.div>
-      </motion.button>
+      <a className="scroll-cue" href="#impact" aria-label="Scroll to impact section">
+        <span>Scroll to explore</span>
+        <ArrowDown size={15} />
+      </a>
     </section>
   );
 }
